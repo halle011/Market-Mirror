@@ -1,0 +1,31 @@
+.head h1 { font-size: clamp(46px, 6.4vw, 88px); margin-top: 14px; }
+.lede { margin-top: 30px; max-width: 640px; color: var(--ink2); font-size: 16px; line-height: 1.55; }
+.list { display: flex; flex-direction: column; gap: 22px; margin-top: 44px; }
+.card { padding: 30px 32px; display: grid; grid-template-columns: 300px 1fr; gap: 28px 36px; align-items: start; }
+.top { display: flex; flex-direction: column; gap: 12px; }
+.title { font-size: 44px; line-height: 1; }
+.why { color: var(--ink2); font-size: 15px; line-height: 1.5; }
+.frame { position: relative; aspect-ratio: 1200 / 675; border-radius: 14px; overflow: hidden; border: 1px solid var(--line2); background: #050507; }
+.img { display: block; width: 100%; height: auto; transition: opacity .2s; }
+.skel { position: absolute; inset: 0; border-radius: 0; }
+.imgError { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--ink2); font-size: 14px; }
+.actions, .targets { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions :global(.btn[disabled]) { opacity: 0.5; cursor: not-allowed; transform: none; }
+.share { display: flex; flex-direction: column; gap: 12px; }
+.linkRow { display: flex; gap: 8px; }
+.linkRow input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.03); color: var(--ink); font: 13px var(--f-mono); }
+.small { height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.06); cursor: pointer; font-weight: 600; }
+.note { font-size: 13px; color: var(--ink3); line-height: 1.5; }
+.err { color: var(--down); font-size: 14px; }
+.locked { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px; border-radius: 14px; border: 1px dashed var(--line2); background: rgba(255, 255, 255, 0.02); color: var(--ink2); line-height: 1.5; font-size: 15px; }
+
+/* the image sits on the right of the copy and actions on wide screens */
+@media (min-width: 961px) {
+  .frame { grid-column: 2; grid-row: 1 / span 4; }
+  .top, .actions, .share, .err { grid-column: 1; }
+  .locked { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 960px) {
+  .card { grid-template-columns: 1fr; padding: 22px 20px; gap: 18px; }
+  .title { font-size: 36px; }
+}

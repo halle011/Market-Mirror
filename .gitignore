@@ -1,0 +1,26 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets: never commit
+.env
+.env.local
+.env.*.local
+
+# vercel
+.vercel
+
+# demo video project: sources are committed, heavy output is not
+/video/node_modules
+/video/out
+/video/demo-profile.json
+
+# misc
+.DS_Store
+Thumbs.db
+npm-debug.log*

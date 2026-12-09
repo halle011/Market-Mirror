@@ -1,0 +1,10 @@
+.head h1 { font-size: clamp(48px, 7vw, 92px); margin-top: 14px; }
+.meta { display: flex; align-items: center; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+.meta a { color: var(--ink2); }
+.meta a:hover { color: var(--ink); }
+.note { margin-top: 14px; max-width: 640px; color: var(--ink2); font-size: 15px; line-height: 1.55; }
+.note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; margin-top: 44px; align-items: start; }
+.side { padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; }
+.stack { display: flex; flex-direction: column; gap: 22px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; margin-top: 32px; } .side { padding: 24px 20px; } }

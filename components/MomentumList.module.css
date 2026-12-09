@@ -1,0 +1,32 @@
+.list { list-style: none; display: flex; flex-direction: column; }
+.row { position: relative; padding: 14px 0; border-top: 1px solid var(--line); outline: none; }
+.row:first-child { border-top: 0; }
+.row:focus-visible { box-shadow: inset 0 0 0 2px rgba(158, 139, 255, 0.5); border-radius: 12px; }
+.main { display: grid; grid-template-columns: 34px 130px 1fr 40px; align-items: center; gap: 14px; }
+.rank { font-family: var(--f-mono); font-size: 12px; color: var(--ink3); }
+.label { font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+/* a small holo dot = you follow it (holo means "you") */
+.you { width: 8px; height: 8px; border-radius: 50%; background: var(--holo); box-shadow: 0 0 10px rgba(158, 139, 255, 0.7); }
+/* momentum is market data: chrome */
+.track { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.05); overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; background: var(--chrome-h); }
+.score { font-family: var(--f-display); font-weight: 700; font-size: 20px; text-align: right; letter-spacing: -0.02em; }
+.coins { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 0 48px; font-family: var(--f-mono); font-size: 12px; color: var(--ink2); }
+.coin { display: inline-flex; align-items: center; gap: 6px; }
+.coin img { border-radius: 50%; }
+.why { margin: 6px 0 0 48px; }
+
+/* components popover: hover or keyboard focus */
+.detail { display: none; position: absolute; z-index: 5; right: 0; top: 46px; padding: 12px 14px; border-radius: 12px;
+  background: #0b0b10; border: 1px solid var(--line2); box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.9);
+  flex-direction: column; gap: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--ink); min-width: 290px; }
+.detail b { display: inline-block; width: 16px; color: var(--ink3); font-weight: 600; }
+.detail i { font-style: normal; color: var(--ink3); margin-left: 6px; }
+.row:hover .detail, .row:focus .detail, .row:focus-within .detail { display: flex; }
+
+@media (max-width: 760px) {
+  .main { grid-template-columns: 30px 1fr 70px 34px; gap: 10px; }
+  .coins, .why { margin-left: 40px; }
+  /* no hover on touch: show the components inline */
+  .detail { display: flex; position: static; margin: 10px 0 0 40px; min-width: 0; box-shadow: none; background: rgba(255,255,255,0.02); }
+}

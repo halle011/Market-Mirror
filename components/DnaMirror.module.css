@@ -1,0 +1,45 @@
+.card { padding: 30px 32px; display: flex; flex-direction: column; min-width: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.name { font-size: clamp(38px, 4.4vw, 56px); margin-top: 10px; padding-bottom: 4px; }
+.archWhy { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--ink2); max-width: 620px; }
+
+.chart { position: relative; margin-top: 26px; }
+.head { display: grid; grid-template-columns: 1fr 130px 1fr; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em;
+  color: var(--ink3); padding-bottom: 12px; white-space: nowrap; }
+.head > span { overflow: hidden; text-overflow: ellipsis; }
+.headL { text-align: right; }
+.dnaRow { display: grid; grid-template-columns: 1fr 130px 1fr; align-items: center; min-height: 48px; }
+.lbl { text-align: center; font-weight: 600; font-size: 15px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.nums { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--ink3); font-weight: 400; }
+.track { height: 14px; border-radius: 7px; background: rgba(255, 255, 255, 0.04); position: relative; overflow: hidden; }
+.trackOff { background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 6px, transparent 6px 12px); }
+/* left = you said (declared, chrome); right = your wallet (observed, holo) */
+.fillL { position: absolute; right: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--chrome-h); }
+.fillR { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--holo); box-shadow: 0 0 16px rgba(158, 139, 255, 0.45); }
+
+.overlay { position: absolute; top: 30px; bottom: 0; width: calc((100% - 130px) / 2); display: flex; align-items: center;
+  justify-content: center; text-align: center; padding: 0 12px; }
+.overlayR { right: 0; }
+.overlayL { left: 0; }
+.overlay span { font-size: 14px; color: var(--ink2); background: rgba(10, 10, 14, 0.85); border: 1px solid var(--line2);
+  border-radius: 12px; padding: 10px 14px; line-height: 1.4; }
+.overlay a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.why { margin-top: 22px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--line2);
+  font-size: 14px; color: var(--ink2); line-height: 1.5; }
+.src { margin-top: 8px; }
+.edit { margin-top: 16px; color: var(--ink2); align-self: flex-start; }
+.edit:hover { color: var(--ink); }
+
+.skName { height: 48px; width: 60%; margin-top: 14px; border-radius: 12px; }
+.skBar { height: 14px; border-radius: 7px; }
+.skLbl { height: 14px; width: 70px; margin: 0 auto; }
+
+@media (max-width: 600px) {
+  .card { padding: 24px 18px; }
+  .head, .dnaRow { grid-template-columns: 1fr 92px 1fr; }
+  .head { font-size: 9px; letter-spacing: 0.1em; }
+  .lbl { font-size: 13px; }
+  .overlay { width: calc((100% - 92px) / 2); padding: 0 4px; }
+  .overlay span { font-size: 12px; padding: 8px 10px; }
+}

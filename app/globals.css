@@ -1,0 +1,104 @@
+/* Market Mirror design system: "dominant + mirror" (ported from design/mm.css)
+   Silver/chrome = the market. Holo gradient = you. Never mix these meanings. */
+:root {
+  --bg: #050507;
+  --bg2: #0a0a0e;
+  --ink: #f4f5f7;
+  --ink2: #b9bec7;
+  --ink3: #6f7580;
+  --line: rgba(255, 255, 255, 0.08);
+  --line2: rgba(255, 255, 255, 0.14);
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  --chrome: linear-gradient(180deg, #ffffff 0%, #e4e7eb 30%, #8d939c 50%, #eef0f3 66%, #a3a9b2 100%);
+  --chrome-h: linear-gradient(90deg, #8d939c, #ffffff 30%, #b9bec7 55%, #ffffff 80%, #8d939c);
+  --holo: linear-gradient(100deg, #7cf3ff 0%, #9e8bff 42%, #ff8ad6 78%, #ffcf8a 100%);
+  --cyan: #7cf3ff; --violet: #9e8bff; --pink: #ff8ad6; --gold: #ffcf8a;
+  --up: #5cf2b0; --down: #ff6b81;
+  --r: 22px;
+  /* font variables are injected by next/font in app/layout.tsx */
+  --f-display: var(--font-inter-tight), 'Inter', system-ui, sans-serif;
+  --f-body: var(--font-inter), system-ui, sans-serif;
+  --f-serif: var(--font-instrument-serif), Georgia, serif;
+  --f-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --page-x: 40px;
+  --content: 1240px;
+}
+@media (max-width: 720px) { :root { --page-x: 20px; --r: 18px; } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+
+/* stage lighting: a studio spotlight from above and a reflective floor */
+.stage { position: relative; isolation: isolate; }
+.stage::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 50% -120px, rgba(190, 200, 255, 0.13), transparent 70%),
+    radial-gradient(900px 500px at 85% 10%, rgba(158, 139, 255, 0.07), transparent 70%),
+    radial-gradient(700px 400px at 10% 30%, rgba(124, 243, 255, 0.05), transparent 70%); }
+.stage::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, black, transparent 70%); -webkit-mask-image: linear-gradient(180deg, black, transparent 70%); }
+
+/* text treatments */
+.chrome { background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.holo { background: var(--holo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.mono { font-family: var(--f-mono); }
+.kicker { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink3); }
+.display { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; }
+
+/* the mirror: anything with .reflect gets a fading reflection beneath it (static, never animated) */
+.reflect { -webkit-box-reflect: below 4px linear-gradient(transparent 55%, rgba(255, 255, 255, 0.16)); }
+.reflect-soft { -webkit-box-reflect: below 2px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.10)); }
+
+/* glass surfaces with a chrome hairline */
+.glass { position: relative; background: var(--glass); border-radius: var(--r); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 30px 80px -30px rgba(0,0,0,0.8); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.glass::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255,255,255,0.28), rgba(255,255,255,0.02) 35%, rgba(255,255,255,0.0) 65%, rgba(255,255,255,0.14));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; height: 72px; padding: 0 var(--page-x);
+  background: linear-gradient(180deg, rgba(5,5,7,0.85), rgba(5,5,7,0.55)); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--f-display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; }
+.mark { width: 34px; height: 34px; flex: none; }
+.tabs { display: flex; gap: 4px; margin-left: 18px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
+.tab { font-size: 14px; font-weight: 500; color: var(--ink2); padding: 8px 16px; border-radius: 999px; transition: color .15s; }
+.tab:hover { color: var(--ink); }
+.tab.on { color: #0b0b0f; background: var(--chrome-h); box-shadow: 0 0 24px rgba(255,255,255,0.18); font-weight: 600; }
+.nav .spacer { flex: 1; }
+
+/* buttons and pills */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 15px; cursor: pointer; border: 0; white-space: nowrap; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-chrome { color: #08080b; background: var(--chrome-h); box-shadow: 0 10px 40px -8px rgba(255,255,255,0.35), inset 0 -2px 0 rgba(0,0,0,0.15); }
+.btn-chrome:hover { box-shadow: 0 12px 48px -6px rgba(255,255,255,0.45), inset 0 -2px 0 rgba(0,0,0,0.15); }
+.btn-ghost { color: var(--ink); background: rgba(255,255,255,0.04); border: 1px solid var(--line2); }
+.btn-ghost:hover { background: rgba(255,255,255,0.07); }
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-family: var(--f-mono); letter-spacing: 0.06em;
+  color: var(--ink2); background: rgba(255,255,255,0.04); border: 1px solid var(--line); white-space: nowrap; }
+.pill .dot { width: 7px; height: 7px; border-radius: 4px; background: var(--up); box-shadow: 0 0 10px var(--up); }
+.wallet { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 6px 0 14px; border-radius: 999px; border: 1px solid var(--line2); font-family: var(--f-mono); font-size: 13px; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--holo); box-shadow: 0 0 18px rgba(158,139,255,0.5); }
+.up { color: var(--up); } .down { color: var(--down); }
+.delta { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 7px; font-family: var(--f-mono); font-size: 12px; font-weight: 600; }
+.delta.up { background: rgba(92,242,176,0.10); } .delta.down { background: rgba(255,107,129,0.10); }
+.src { font-family: var(--f-mono); font-size: 11px; color: var(--ink3); letter-spacing: 0.04em; }
+
+/* loading skeleton: shimmering chrome */
+.skeleton { position: relative; overflow: hidden; border-radius: 8px; background: rgba(255,255,255,0.05); }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(228,231,235,0.12), transparent); animation: mm-shimmer 1.6s infinite; }
+@keyframes mm-shimmer { to { transform: translateX(100%); } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .btn:hover { transform: none; }
+}

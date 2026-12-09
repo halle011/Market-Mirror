@@ -1,0 +1,14 @@
+.wrap { position: relative; }
+.ctaWrap { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.navBtn { height: 40px; padding: 0 16px; font-size: 14px; }
+/* "you" action: holo, because the wallet is you */
+.holoBtn { color: #08080b; background: var(--holo); box-shadow: 0 10px 40px -10px rgba(158, 139, 255, 0.6); }
+.holoBtn:disabled, .navBtn:disabled { opacity: 0.7; cursor: progress; transform: none; }
+.error { font-size: 13px; color: var(--down); max-width: 340px; line-height: 1.4; }
+.wrap .error { position: absolute; right: 0; top: calc(100% + 8px); width: 280px; padding: 10px 12px; border-radius: 12px;
+  background: #0b0b10; border: 1px solid var(--line2); }
+.menu { position: absolute; right: 0; top: calc(100% + 10px); width: 220px; padding: 14px; z-index: 20;
+  display: flex; flex-direction: column; gap: 10px; background: #0b0b10; }
+.menuItem { text-align: left; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line2); border-radius: 10px;
+  padding: 10px 12px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.menuItem:hover { background: rgba(255, 255, 255, 0.08); }

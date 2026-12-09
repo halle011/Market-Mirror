@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="mm.css">
+<style>
+  .hero { text-align: center; padding: 90px 40px 0; }
+  .hero h1 { font-size: 132px; }
+  .hero h1 .line2 { display: block; font-size: 128px; margin-top: 6px; }
+  .hero h1 .serif { font-size: 150px; letter-spacing: -0.02em; padding: 0 0.06em; }
+  .hero p.lead { margin: 96px auto 0; max-width: 700px; font-size: 21px; line-height: 1.55; color: var(--ink2); }
+  .ctas { margin-top: 36px; display: flex; gap: 14px; justify-content: center; }
+  /* the split mirror */
+  .split { position: relative; margin: 90px auto 0; width: 1240px; height: 400px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .side { padding: 34px 38px; position: relative; }
+  .side h3 { font-family: var(--f-display); font-size: 30px; font-weight: 700; letter-spacing: -0.03em; margin-top: 10px; }
+  .seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-1px);
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.9) 30%, rgba(255,255,255,0.9) 70%, transparent);
+    box-shadow: 0 0 30px 4px rgba(200,210,255,0.35); }
+  .seam-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); padding: 10px 16px; border-radius: 999px;
+    background: #0b0b10; border: 1px solid var(--line2); font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.24em; color: var(--ink); white-space: nowrap; }
+  .stats { display: flex; gap: 34px; margin-top: 22px; }
+  .stat .v { font-family: var(--f-display); font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
+  .stat .k { font-size: 12px; color: var(--ink3); margin-top: 4px; font-family: var(--f-mono); letter-spacing: 0.08em; }
+  svg.chart { position: absolute; left: 0; right: 0; bottom: 0; }
+  .you .stats { justify-content: flex-end; } .you { text-align: right; }
+  .qs { width: 1240px; margin: 120px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-bottom: 120px; }
+  .q { padding: 30px 30px 34px; }
+  .q .n { font-family: var(--f-mono); font-size: 12px; color: var(--ink3); letter-spacing: 0.2em; }
+  .q h4 { font-family: var(--f-display); font-size: 34px; letter-spacing: -0.035em; margin-top: 16px; font-weight: 700; }
+  .q p { color: var(--ink2); font-size: 16px; line-height: 1.55; margin-top: 10px; }
+</style></head>
+<body class="stage">
+<nav class="nav">
+  <div class="brand"><svg class="mark" viewBox="0 0 40 40"><defs>
+    <linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#9aa0a9"/><stop offset="1" stop-color="#eef0f3"/></linearGradient>
+    <linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cf3ff"/><stop offset=".5" stop-color="#9e8bff"/><stop offset="1" stop-color="#ff8ad6"/></linearGradient>
+    <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="fm"><rect x="0" y="20" width="40" height="20" fill="url(#fd)"/></mask></defs>
+    <rect x="1" y="1" width="38" height="38" rx="11" fill="#0c0c11" stroke="rgba(255,255,255,.16)"/>
+    <path d="M9 20V7l11 9 11-9v13" fill="none" stroke="url(#ch)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M9 20v13l11-9 11 9V20" fill="none" stroke="url(#hl)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" mask="url(#fm)"/>
+    <line x1="5" y1="20" x2="35" y2="20" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/></svg>Market Mirror</div>
+  <div class="spacer"></div>
+  <a class="tab">How it works</a><a class="tab">Radar</a><a class="tab">Ledger</a>
+  <a class="btn btn-chrome" style="height:42px;padding:0 20px">Discover your Mirror →</a>
+</nav>
+
+<section class="hero">
+  <div class="pill" style="margin-bottom:34px"><span class="dot"></span>LIVE · COINGECKO × SOLANA</div>
+  <h1 class="display"><span class="chrome">See the market.</span><span class="line2 reflect"><span class="chrome">Understand</span><span class="serif holo">yourself.</span></span></h1>
+  <p class="lead">CoinGecko knows the market. Market Mirror knows your relationship with it: what you hold, what you follow, what you called, and how it all played out.</p>
+  <div class="ctas"><a class="btn btn-chrome">Discover your Mirror →</a><a class="btn btn-ghost">Explore without a wallet</a></div>
+</section>
+
+<div class="split glass reflect-soft">
+  <div class="side">
+    <div class="kicker">The market</div>
+    <h3 class="chrome">What's happening</h3>
+    <div class="stats"><div class="stat"><div class="v">$3.41T</div><div class="k">GLOBAL MCAP</div></div><div class="stat"><div class="v up">+12.4%</div><div class="k">AI · 7D</div></div><div class="stat"><div class="v">418</div><div class="k">NEW SOL POOLS · 24H</div></div></div>
+  </div>
+  <div class="side you">
+    <div class="kicker">You</div>
+    <h3 class="holo">How it relates to you</h3>
+    <div class="stats"><div class="stat"><div class="v holo">DeFi Explorer</div><div class="k">YOUR CRYPTO DNA</div></div><div class="stat"><div class="v">4 / 6</div><div class="k">CALLS BEAT BENCHMARK</div></div></div>
+  </div>
+  <svg class="chart" width="1240" height="210" viewBox="0 0 1240 210">
+    <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e7eb" stop-opacity=".22"/><stop offset="1" stop-color="#e4e7eb" stop-opacity="0"/></linearGradient>
+    <linearGradient id="hg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cf3ff"/><stop offset=".5" stop-color="#9e8bff"/><stop offset="1" stop-color="#ff8ad6"/></linearGradient>
+    <linearGradient id="hgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e8bff" stop-opacity=".25"/><stop offset="1" stop-color="#9e8bff" stop-opacity="0"/></linearGradient></defs>
+    <path id="mk" d="M0 150 C60 140 90 160 140 128 S230 100 270 118 S360 70 410 84 S500 40 560 52 L620 46" fill="none" stroke="#e4e7eb" stroke-width="2.5"/>
+    <path d="M0 150 C60 140 90 160 140 128 S230 100 270 118 S360 70 410 84 S500 40 560 52 L620 46 L620 210 L0 210Z" fill="url(#sg)"/>
+    <g transform="translate(1240 0) scale(-1 1)">
+      <path d="M0 150 C60 140 90 160 140 128 S230 100 270 118 S360 70 410 84 S500 40 560 52 L620 46 L620 210 L0 210Z" fill="url(#hgf)"/>
+      <path d="M0 150 C60 140 90 160 140 128 S230 100 270 118 S360 70 410 84 S500 40 560 52 L620 46" fill="none" stroke="url(#hg)" stroke-width="2.5" style="filter:drop-shadow(0 0 8px rgba(158,139,255,.7))"/>
+    </g>
+  </svg>
+  <div class="seam"></div><div class="seam-label">MIRROR</div>
+</div>
+
+<section class="qs">
+  <div class="q glass"><div class="n">01 · IDENTITY</div><h4 class="chrome">Who am I in crypto?</h4><p>Your wallet shows what you do. Your interests show what you care about. Your Mirror puts both side by side.</p></div>
+  <div class="q glass"><div class="n">02 · INTELLIGENCE</div><h4 class="chrome">What matters to me?</h4><p>Live CoinGecko data, filtered through your Mirror. Every insight shows the numbers and the time window behind it.</p></div>
+  <div class="q glass"><div class="n">03 · MEMORY</div><h4 class="chrome">Was I right?</h4><p>Record a call, lock the price, set a benchmark. Your accuracy builds over time, and nobody can edit it.</p></div>
+</section>
+</body></html>

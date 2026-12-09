@@ -1,0 +1,67 @@
+.wrap { width: min(920px, calc(100% - 2 * var(--page-x))); margin: 0 auto; padding: 56px 0 100px; }
+
+.progress { display: flex; gap: 8px; margin-bottom: 40px; }
+.seg, .segOn { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.07); }
+.segOn { background: var(--holo); box-shadow: 0 0 12px rgba(158, 139, 255, 0.45); }
+
+.title { font-size: clamp(42px, 7vw, 84px); margin-top: 16px; outline: none; }
+.title :global(.serif) { padding-right: 0.06em; }
+.sub { margin-top: 22px; max-width: 620px; font-size: 18px; line-height: 1.55; color: var(--ink2); }
+.sub b { color: var(--ink); font-weight: 600; }
+
+/* choices are "you", so a picked chip turns holo */
+.chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.chip { height: 50px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.03);
+  font-size: 16px; font-weight: 500; color: var(--ink2); cursor: pointer; transition: color .15s, background .15s, box-shadow .15s; }
+.chip:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.chip[aria-pressed='true'] { color: var(--ink); font-weight: 600; border-color: transparent;
+  background: linear-gradient(#0d0d13, #0d0d13) padding-box, var(--holo) border-box;
+  box-shadow: 0 0 26px -4px rgba(158, 139, 255, 0.45); }
+
+.actions { display: flex; justify-content: space-between; margin-top: 48px; gap: 12px; }
+.actions :global(.btn:disabled) { opacity: 0.45; cursor: not-allowed; transform: none; }
+.error { margin-top: 24px; color: var(--down); font-size: 15px; }
+
+/* watchlist */
+.picked { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.pickedChip { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 8px 0 10px; border-radius: 999px;
+  font-family: var(--f-mono); font-size: 13px; border: 1px solid transparent;
+  background: linear-gradient(#0d0d13, #0d0d13) padding-box, var(--holo) border-box; }
+.pickedChip img { border-radius: 50%; }
+.pickedChip button { width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.08); cursor: pointer; font-size: 15px; line-height: 1; }
+.pickedChip button:hover { background: rgba(255, 255, 255, 0.16); }
+.searchBox { margin-top: 24px; padding: 10px; }
+.search { width: 100%; height: 54px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.3);
+  color: var(--ink); font-size: 17px; font-family: var(--f-body); outline: none; }
+.search:focus { border-color: var(--line2); box-shadow: 0 0 0 3px rgba(158, 139, 255, 0.2); }
+.results { display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 2px; }
+.results:empty { display: none; }
+.results :global(.src) { padding: 10px 10px 4px; }
+.result { display: grid; grid-template-columns: 28px 1fr auto 56px 64px; align-items: center; gap: 14px; padding: 12px 10px;
+  border-radius: 12px; border: 0; background: transparent; text-align: left; cursor: pointer; font-size: 15px; }
+.result:hover:not(:disabled) { background: rgba(255, 255, 255, 0.05); }
+.result:disabled { cursor: default; opacity: 0.55; }
+.result img { border-radius: 50%; }
+.rName { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result :global(.mono) { color: var(--ink2); font-size: 13px; }
+.rRank { font-family: var(--f-mono); font-size: 12px; color: var(--ink3); text-align: right; }
+.rAdd { font-weight: 600; font-size: 14px; text-align: right; }
+.resultSkel { height: 44px; margin: 4px 0; }
+.searchMsg { padding: 14px 10px; color: var(--ink2); font-size: 15px; }
+
+/* wallet step */
+.walletGrid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; margin-top: 40px; }
+.option { padding: 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.optTitle { font-family: var(--f-display); font-size: 26px; font-weight: 700; letter-spacing: -0.03em; }
+.optBody { color: var(--ink2); font-size: 15px; line-height: 1.55; flex: 1; }
+.optBody b { color: var(--ink); }
+.signedIn { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.holoBtn { color: #08080b; background: var(--holo); box-shadow: 0 10px 40px -10px rgba(158, 139, 255, 0.6); }
+
+@media (max-width: 760px) {
+  .wrap { padding-top: 32px; }
+  .walletGrid { grid-template-columns: 1fr; }
+  .chip { height: 46px; padding: 0 18px; font-size: 15px; }
+  .result { grid-template-columns: 28px 1fr auto 56px; }
+  .rRank { display: none; }
+}

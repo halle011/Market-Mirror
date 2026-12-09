@@ -1,0 +1,17 @@
+/* Restyle the Wallet Adapter modal in the Market Mirror language */
+.wallet-adapter-modal-wrapper {
+  background: linear-gradient(180deg, rgba(20, 20, 28, 0.96), rgba(10, 10, 14, 0.98));
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 120px -20px rgba(0, 0, 0, 0.9);
+  font-family: var(--f-body);
+}
+.wallet-adapter-modal-title { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+.wallet-adapter-modal-overlay { background: rgba(5, 5, 7, 0.7); backdrop-filter: blur(6px); }
+.wallet-adapter-modal-button-close { background: rgba(255, 255, 255, 0.06); }
+.wallet-adapter-modal-list .wallet-adapter-button {
+  font-family: var(--f-body); font-weight: 600; border-radius: 14px; color: var(--ink);
+}
+.wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover { background-color: rgba(255, 255, 255, 0.06); }
+.wallet-adapter-modal-list-more { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--ink2); }
+.wallet-adapter-button-end-icon, .wallet-adapter-button-start-icon { border-radius: 8px; }

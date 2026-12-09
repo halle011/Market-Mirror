@@ -1,0 +1,74 @@
+/* Landing — matches design/landing.html, made fluid down to 375px */
+
+.navLinks { display: flex; gap: 28px; }
+.navCta { height: 42px; padding: 0 20px; }
+.ctaShort { display: none; }
+
+.hero { text-align: center; padding: 90px var(--page-x) 0; }
+.livePill { margin-bottom: 34px; }
+.title { font-size: clamp(44px, 9.2vw, 132px); }
+.line2 { display: block; font-size: clamp(44px, 8.9vw, 128px); margin-top: 6px; }
+.accent { font-size: clamp(52px, 10.4vw, 150px); letter-spacing: -0.02em; padding: 0 0.06em; }
+.lead { margin: clamp(56px, 6.7vw, 96px) auto 0; max-width: 700px; font-size: 21px; line-height: 1.55; color: var(--ink2); }
+.ctas { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* the split mirror */
+.split { position: relative; margin: 90px auto 0; width: min(var(--content), calc(100% - 2 * var(--page-x)));
+  height: 400px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+.side { padding: 34px 38px; position: relative; z-index: 1; }
+.side h3 { font-family: var(--f-display); font-size: 30px; font-weight: 700; letter-spacing: -0.03em; margin-top: 10px; }
+.you { text-align: right; }
+.you .stats { justify-content: flex-end; }
+.stats { display: flex; gap: 34px; margin-top: 22px; flex-wrap: wrap; }
+.v { font-family: var(--f-display); font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
+.k { font-size: 12px; color: var(--ink3); margin-top: 4px; font-family: var(--f-mono); letter-spacing: 0.08em; }
+.src { margin-top: 14px; }
+.chart { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 210px; }
+.holoLine { filter: drop-shadow(0 0 8px rgba(158, 139, 255, 0.7)); }
+.seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-1px);
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.9) 30%, rgba(255,255,255,0.9) 70%, transparent);
+  box-shadow: 0 0 30px 4px rgba(200, 210, 255, 0.35); }
+.seamLabel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 999px;
+  background: #0b0b10; border: 1px solid var(--line2); font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.24em;
+  color: var(--ink); white-space: nowrap; z-index: 2; }
+
+.qs { width: min(var(--content), calc(100% - 2 * var(--page-x))); margin: 120px auto 0; display: grid;
+  grid-template-columns: repeat(3, 1fr); gap: 22px; padding-bottom: 120px; }
+.q { padding: 30px 30px 34px; }
+.n { font-family: var(--f-mono); font-size: 12px; color: var(--ink3); letter-spacing: 0.2em; }
+.q h4 { font-family: var(--f-display); font-size: 34px; letter-spacing: -0.035em; margin-top: 16px; font-weight: 700; }
+.q p { color: var(--ink2); font-size: 16px; line-height: 1.55; margin-top: 10px; }
+
+@media (max-width: 1100px) {
+  .side { padding: 28px 26px; }
+  .stats { gap: 22px; }
+  .v { font-size: 28px; }
+  .q h4 { font-size: 28px; }
+}
+
+@media (max-width: 900px) {
+  .navLinks { display: none; }
+  .qs { grid-template-columns: 1fr; margin-top: 90px; padding-bottom: 80px; }
+  /* stack the mirror: market on top, you below, seam turns horizontal */
+  .split { grid-template-columns: 1fr; height: auto; padding-bottom: 150px; }
+  .you { text-align: left; border-top: 1px solid var(--line); }
+  .you .stats { justify-content: flex-start; }
+  .chart { height: 140px; }
+  .seam { display: none; }
+  .seamLabel { top: auto; bottom: 150px; transform: translate(-50%, 50%); }
+}
+
+@media (max-width: 520px) {
+  .hero { padding-top: 56px; }
+  .livePill { margin-bottom: 26px; }
+  .lead { font-size: 17px; }
+  .ctas { flex-direction: column; align-items: stretch; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .navCta { height: 38px; padding: 0 16px; font-size: 14px; }
+  .ctaLong { display: none; }
+  .ctaShort { display: inline; }
+  .split { margin-top: 70px; }
+  .side h3 { font-size: 24px; }
+  .v { font-size: 24px; }
+  .q { padding: 24px 22px 26px; }
+  .q h4 { font-size: 26px; }
+}

@@ -1,0 +1,2 @@
+.wrap { width: min(1360px, calc(100% - 2 * var(--page-x))); margin: 0 auto; padding: 44px 0 120px; }
+@media (max-width: 760px) { .wrap { padding: 28px 0 130px; } }

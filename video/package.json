@@ -1,0 +1,23 @@
+{
+  "name": "market-mirror-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "3-minute demo video for Market Mirror, made with Remotion from real app screenshots",
+  "scripts": {
+    "capture": "node scripts/capture.mjs",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Demo out/market-mirror-demo.mp4 --codec h264 --crf 18 --browser-executable \"C:/Program Files/Google/Chrome/Application/chrome.exe\""
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.32",
+    "puppeteer-core": "23.11.1",
+    "typescript": "5.9.3"
+  }
+}

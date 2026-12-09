@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="mm.css">
+<style>
+  .wrap { width: 1360px; margin: 0 auto; padding: 44px 0 120px; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; }
+  .head h1 { font-size: 92px; }
+  .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; margin-top: 54px; }
+  .card { padding: 30px 32px; }
+  .card h2 { font-family: var(--f-display); font-size: 26px; font-weight: 700; letter-spacing: -0.03em; }
+  .row { display: flex; align-items: center; justify-content: space-between; }
+  /* DNA mirror bars */
+  .dna { margin-top: 26px; }
+  .dna-head { display: grid; grid-template-columns: 1fr 120px 1fr; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--ink3); padding-bottom: 12px; }
+  .dna-row { display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; height: 44px; }
+  .dna-row .lbl { text-align: center; font-weight: 600; font-size: 15px; }
+  .bar-l, .bar-r { height: 14px; border-radius: 7px; position: relative; }
+  .track { height: 14px; border-radius: 7px; background: rgba(255,255,255,0.04); position: relative; overflow: hidden; }
+  .fill-l { position: absolute; right: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--chrome-h); }
+  .fill-r { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--holo); box-shadow: 0 0 16px rgba(158,139,255,0.45); }
+  .num-l, .num-r { font-family: var(--f-mono); font-size: 12px; color: var(--ink2); }
+  .archetype { display: flex; align-items: center; gap: 22px; margin-top: 8px; }
+  .archetype .name { font-size: 56px; }
+  .why { margin-top: 22px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px dashed var(--line2); font-size: 14px; color: var(--ink2); line-height: 1.5; }
+  /* insights */
+  .ins { padding: 18px 0; border-top: 1px solid var(--line); }
+  .ins:first-of-type { border-top: 0; }
+  .ins .t { font-size: 18px; font-weight: 600; line-height: 1.35; margin-top: 8px; }
+  .ins .t b { font-weight: 700; }
+  /* watchlist */
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th { text-align: left; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--ink3); font-weight: 400; padding: 10px 0; }
+  td { padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  td.n { font-family: var(--f-mono); }
+  .coin { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+  .ci { width: 30px; height: 30px; border-radius: 50%; }
+  /* ledger */
+  .big { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.05em; font-size: 110px; line-height: 0.9; }
+  .call { margin-top: 20px; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
+  .race { margin-top: 14px; display: grid; gap: 10px; }
+  .lane { display: grid; grid-template-columns: 56px 1fr 70px; align-items: center; gap: 12px; font-family: var(--f-mono); font-size: 13px; }
+  .lane .tr { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.05); position: relative; }
+  .lane .fl { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin-top: 22px; }
+</style></head>
+<body class="stage">
+<nav class="nav">
+  <div class="brand"><svg class="mark" viewBox="0 0 40 40"><defs>
+    <linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#9aa0a9"/><stop offset="1" stop-color="#eef0f3"/></linearGradient>
+    <linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cf3ff"/><stop offset=".5" stop-color="#9e8bff"/><stop offset="1" stop-color="#ff8ad6"/></linearGradient>
+    <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="fm"><rect x="0" y="20" width="40" height="20" fill="url(#fd)"/></mask></defs>
+    <rect x="1" y="1" width="38" height="38" rx="11" fill="#0c0c11" stroke="rgba(255,255,255,.16)"/>
+    <path d="M9 20V7l11 9 11-9v13" fill="none" stroke="url(#ch)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M9 20v13l11-9 11 9V20" fill="none" stroke="url(#hl)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" mask="url(#fm)"/>
+    <line x1="5" y1="20" x2="35" y2="20" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/></svg>Market Mirror</div>
+  <div class="tabs"><a class="tab on">My Mirror</a><a class="tab">Radar</a><a class="tab">Ledger</a><a class="tab">Moments</a></div>
+  <div class="spacer"></div>
+  <span class="pill"><span class="dot"></span>COINGECKO · 2 MIN AGO</span>
+  <div class="wallet">7xKp…9fQa<span class="avatar"></span></div>
+</nav>
+
+<main class="wrap">
+  <div class="head">
+    <div><div class="kicker">Tuesday, 8 December · Your Mirror</div><h1 class="display chrome reflect" style="margin-top:14px">Good evening.</h1></div>
+    <div style="text-align:right;padding-bottom:18px"><div class="kicker">Since yesterday</div><div style="font-family:var(--f-display);font-size:40px;font-weight:700;letter-spacing:-0.03em;margin-top:8px">3 things moved <span class="serif holo" style="font-size:46px">for you</span></div></div>
+  </div>
+
+  <div class="grid">
+    <!-- Crypto DNA -->
+    <section class="card glass">
+      <div class="row"><div class="kicker">Your Crypto DNA</div><span class="pill">90-DAY WINDOW</span></div>
+      <div class="archetype"><div class="name display holo">The DeFi Explorer</div></div>
+      <div class="dna">
+        <div class="dna-head"><span style="text-align:right">WHAT YOU SAY ◂</span><span></span><span>▸ WHAT YOUR WALLET DOES</span></div>
+        <div class="dna-row"><div class="track"><div class="fill-l" style="width:80%"></div></div><div class="lbl">DeFi</div><div class="track"><div class="fill-r" style="width:92%"></div></div></div>
+        <div class="dna-row"><div class="track"><div class="fill-l" style="width:70%"></div></div><div class="lbl">Solana</div><div class="track"><div class="fill-r" style="width:74%"></div></div></div>
+        <div class="dna-row"><div class="track"><div class="fill-l" style="width:88%"></div></div><div class="lbl">AI</div><div class="track"><div class="fill-r" style="width:18%"></div></div></div>
+        <div class="dna-row"><div class="track"><div class="fill-l" style="width:10%"></div></div><div class="lbl">Memecoins</div><div class="track"><div class="fill-r" style="width:56%"></div></div></div>
+        <div class="dna-row"><div class="track"><div class="fill-l" style="width:40%"></div></div><div class="lbl">DePIN</div><div class="track"><div class="fill-r" style="width:8%"></div></div></div>
+      </div>
+      <div class="why">You say <b style="color:var(--ink)">AI</b> is a top interest, but only 2 of your 142 transactions touched AI tokens. You rarely mention <b style="color:var(--ink)">memecoins</b>, yet they're 31% of your swaps.
+        <div class="src" style="margin-top:8px">BASED ON 3 DECLARED INTERESTS + 142 SOLANA TRANSACTIONS · SEP 9 – DEC 8</div></div>
+    </section>
+
+    <!-- Moving for you -->
+    <section class="card glass">
+      <div class="row"><div class="kicker">Moving in your world</div><a class="src" style="color:var(--ink2)">RADAR →</a></div>
+      <div class="ins" style="margin-top:10px"><span class="delta up">+12.4% · 7D</span><div class="t"><b>DeFi</b> is the strongest category you follow this week.</div><div class="src" style="margin-top:6px">WHY: YOU FOLLOW DEFI · COINGECKO /coins/categories · DEC 1–8</div></div>
+      <div class="ins"><span class="delta up">+35% VOL</span><div class="t"><b>JUP</b> on your watchlist just saw its trading volume jump.</div><div class="src" style="margin-top:6px">WHY: ON YOUR WATCHLIST · 24H VS 7D AVERAGE</div></div>
+      <div class="ins"><span class="delta down">−4.1% VS CATEGORY</span><div class="t">You hold <b>RAY</b>. It's lagging the DeFi index by 4.1 points.</div><div class="src" style="margin-top:6px">WHY: IN YOUR WALLET · 7D RETURN VS DEFI CATEGORY</div></div>
+    </section>
+  </div>
+
+  <div class="three">
+    <!-- Watchlist vs benchmark -->
+    <section class="card glass" style="grid-column:span 2">
+      <div class="row"><div class="kicker">Watchlist · versus its category</div><span class="pill">7D</span></div>
+      <table>
+        <tr><th>ASSET</th><th>PRICE</th><th>7D</th><th>CATEGORY 7D</th><th>VS CATEGORY</th><th>SOURCE</th></tr>
+        <tr><td><div class="coin"><span class="ci" style="background:linear-gradient(135deg,#9945ff,#14f195)"></span>SOL</div></td><td class="n">$238.40</td><td class="n up">+9.2%</td><td class="n">+6.0% · L1</td><td><span class="delta up">+3.2</span></td><td class="src">WALLET</td></tr>
+        <tr><td><div class="coin"><span class="ci" style="background:linear-gradient(135deg,#c7f284,#00bef0)"></span>JUP</div></td><td class="n">$1.12</td><td class="n up">+15.8%</td><td class="n">+12.4% · DeFi</td><td><span class="delta up">+3.4</span></td><td class="src">WATCHLIST</td></tr>
+        <tr><td><div class="coin"><span class="ci" style="background:linear-gradient(135deg,#c200fb,#3b5bdb)"></span>RAY</div></td><td class="n">$5.06</td><td class="n up">+8.3%</td><td class="n">+12.4% · DeFi</td><td><span class="delta down">−4.1</span></td><td class="src">WALLET</td></tr>
+        <tr><td><div class="coin"><span class="ci" style="background:linear-gradient(135deg,#ff9a3c,#ff4f6d)"></span>RENDER</div></td><td class="n">$9.71</td><td class="n down">−2.6%</td><td class="n">+12.4% · AI</td><td><span class="delta down">−15.0</span></td><td class="src">WATCHLIST</td></tr>
+      </table>
+    </section>
+
+    <!-- Ledger -->
+    <section class="card glass">
+      <div class="row"><div class="kicker">Conviction Ledger</div><a class="src" style="color:var(--ink2)">LEDGER →</a></div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:14px"><div class="big chrome reflect-soft">4<span style="font-size:60px;color:var(--ink3);-webkit-text-fill-color:var(--ink3)">/6</span></div><div style="color:var(--ink2);font-size:15px;line-height:1.4">calls beat<br>their benchmark</div></div>
+      <div class="call"><div class="src">OPEN · DAY 12 OF 30</div><div style="font-weight:600;margin-top:6px">SOL outperforms ETH</div>
+        <div class="race">
+          <div class="lane"><span>SOL</span><div class="tr"><div class="fl" style="width:61%;background:var(--holo)"></div></div><span class="up">+6.1%</span></div>
+          <div class="lane"><span>ETH</span><div class="tr"><div class="fl" style="width:23%;background:var(--chrome-h)"></div></div><span class="up">+2.3%</span></div>
+        </div></div>
+    </section>
+  </div>
+</main>
+</body></html>
