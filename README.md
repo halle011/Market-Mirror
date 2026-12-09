@@ -5,7 +5,7 @@
 CoinGecko knows the market. Market Mirror knows your relationship with it. It puts what you **say** you care about next to what your **Solana wallet actually does**. It filters live CoinGecko data through that, and it keeps a tamper-proof record of your market calls.
 
 - **Live app:** https://market-mirror-seven.vercel.app
-- **Demo video:** see `demo/` (3 minutes)
+- **Demo video:** 3 minutes, link in the submission (source in [`video/`](video), built with Remotion from live screenshots)
 - Built for **Long Tail** (Solana hackathon, CoinGecko API × Superteam) · Consumer Apps track
 
 ![Market Mirror](https://market-mirror-seven.vercel.app/opengraph-image)
